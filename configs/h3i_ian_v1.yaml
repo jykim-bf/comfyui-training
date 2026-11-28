@@ -25,7 +25,7 @@ config:
       resolution:
       - 768      
       - 1024
-      - 1534
+      - 1536
     - folder_path: /home/sasair/dev/training/inputs/IAn_face
       caption_ext: txt
       caption_dropout_rate: 0.05
@@ -33,9 +33,9 @@ config:
       cache_latents_to_disk: true
       flip_x: false
       resolution:
-      - 512
-      - 768
+      - 768      
       - 1024
+      - 1536
     train:
       batch_size: 1
       steps: 4000
@@ -60,6 +60,7 @@ config:
       low_vram: true
       layer_offloading: true
       layer_offloading_transformer_percent: 0.5
+      assistant_lora_path: ostris/minimax_h3_training_adapter/minimax_h3_image_training_adapter_v1.safetensors
       model_kwargs:
         dit_path: /home/sasair/dev/comfyui/models/diffusion_models/minimax-image/minimax_h3_image_pruned_bf16.safetensors
         text_encoder_path: /home/sasair/dev/comfyui/models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
@@ -75,11 +76,11 @@ config:
       seed: 42
       walk_seed: true
       samples:
-      - prompt: chest-up shot of IAn, with long black hair, looking at the camera, soft natural daylight, neutral indoor background
+      - prompt: chest-up shot of the woman in <Picture 1>, IAn, with long black hair, looking at the camera, soft natural daylight, neutral indoor background
         ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_001.png
-      - prompt: waist-up shot of IAn, with long black hair, wearing a white school uniform shirt, walking on a hill of wildflowers, smiling, bright daylight
+      - prompt: waist-up shot of the woman in <Picture 1>, IAn, with long black hair, wearing a white school uniform shirt, walking on a hill of wildflowers, smiling, bright daylight
         ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_050.png
-      - prompt: waist-up shot of IAn, with long black hair, wearing a white t-shirt and jeans, sitting at a sunlit wooden cafe table, gentle smile, soft daylight
+      - prompt: waist-up shot of the woman in <Picture 1>, IAn, with long black hair, wearing a white t-shirt and jeans, sitting at a sunlit wooden cafe table, gentle smile, soft daylight
         ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_001.png
 meta:
   name: h3i_ian_v1
