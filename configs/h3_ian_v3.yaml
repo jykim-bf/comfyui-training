@@ -38,14 +38,14 @@ config:
       cache_latents_to_disk: true
       flip_x: false
       resolution:
-      - 512
       - 768
+      - 1024
       num_frames: 1
       auto_frame_count: false
       do_audio: false      
     train:
       batch_size: 1
-      steps: 4000
+      steps: 20000
       gradient_accumulation: 1
       train_unet: true
       train_text_encoder: false

@@ -24,8 +24,9 @@ run() {
   return $rc
 }
 
-run h3_ian_v3
-run h3_baeyi_v2
-run h3_wonhee_v3
-run h3_ahyun_v2
+
+run h3i_baeyi_v1
+run h3i_ian_v1
+#run h3i_wonhee_v1
+#run h3i_ahyun_v1
 echo "[queue] $(date '+%F %T') ALL DONE"

@@ -1,0 +1,86 @@
+job: extension
+config:
+  name: h3i_ian_v1
+  process:
+  - type: sd_trainer
+    training_folder: /home/sasair/dev/training/outputs
+    device: cuda:0
+    trigger_word: IAn
+    network:
+      type: lora
+      linear: 128
+      linear_alpha: 128
+    save:
+      dtype: bf16
+      save_every: 500
+      max_step_saves_to_keep: 9999
+      save_format: safetensors
+    datasets:
+    - folder_path: /home/sasair/dev/training/inputs/IAn
+      caption_ext: txt
+      caption_dropout_rate: 0.05
+      shuffle_tokens: false
+      cache_latents_to_disk: true
+      flip_x: false
+      resolution:
+      - 768      
+      - 1024
+      - 1534
+    - folder_path: /home/sasair/dev/training/inputs/IAn_face
+      caption_ext: txt
+      caption_dropout_rate: 0.05
+      shuffle_tokens: false
+      cache_latents_to_disk: true
+      flip_x: false
+      resolution:
+      - 512
+      - 768
+      - 1024
+    train:
+      batch_size: 1
+      steps: 4000
+      gradient_accumulation: 1
+      train_unet: true
+      train_text_encoder: false
+      gradient_checkpointing: true
+      noise_scheduler: flowmatch
+      timestep_type: shift
+      optimizer: adamw8bit
+      lr: 0.00005
+      cache_text_embeddings: true
+      do_guidance_loss: false
+      dtype: bf16
+    model:
+      name_or_path: Comfy-Org/MiniMax-H3-Image
+      arch: minimax_h3_image
+      quantize: true
+      qtype: qfloat8
+      quantize_te: true
+      qtype_te: nvfp4
+      low_vram: true
+      layer_offloading: true
+      layer_offloading_transformer_percent: 0.5
+      model_kwargs:
+        dit_path: /home/sasair/dev/comfyui/models/diffusion_models/minimax-image/minimax_h3_image_pruned_bf16.safetensors
+        text_encoder_path: /home/sasair/dev/comfyui/models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
+        vae_path: /home/sasair/dev/comfyui/models/vae/minimax_h3_video_vae_fp16.safetensors
+    sample:
+      sampler: flowmatch
+      neg: ''
+      sample_every: 500
+      width: 1280
+      height: 1280
+      guidance_scale: 1
+      sample_steps: 8
+      seed: 42
+      walk_seed: true
+      samples:
+      - prompt: chest-up shot of IAn, with long black hair, looking at the camera, soft natural daylight, neutral indoor background
+        ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_001.png
+      - prompt: waist-up shot of IAn, with long black hair, wearing a white school uniform shirt, walking on a hill of wildflowers, smiling, bright daylight
+        ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_050.png
+      - prompt: waist-up shot of IAn, with long black hair, wearing a white t-shirt and jeans, sitting at a sunlit wooden cafe table, gentle smile, soft daylight
+        ctrl_img_1: /home/sasair/dev/training/inputs/IAn_face/IAn_001.png
+meta:
+  name: h3i_ian_v1
+  version: '1.0'
